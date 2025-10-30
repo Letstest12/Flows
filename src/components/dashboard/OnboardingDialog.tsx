@@ -120,7 +120,7 @@ export function OnboardingDialog({ open, onComplete, userId }: OnboardingDialogP
 
   return (
     <Dialog open={open} onOpenChange={() => {}}>
-      <DialogContent className="sm:max-w-md" hideCloseButton>
+      <DialogContent className="sm:max-w-md" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle className="text-2xl">Welcome! 👋</DialogTitle>
           <DialogDescription>
