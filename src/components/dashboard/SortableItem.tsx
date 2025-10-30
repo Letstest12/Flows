@@ -36,45 +36,47 @@ export function SortableItem({ link, onEdit, onDelete }: SortableItemProps) {
     <Card
       ref={setNodeRef}
       style={style}
-      className="p-4 flex items-center gap-3 hover:shadow-md transition-shadow"
+      className="p-2.5 flex items-center gap-2 hover:shadow-md transition-shadow"
     >
       <div
         {...attributes}
         {...listeners}
-        className="cursor-grab active:cursor-grabbing"
+        className="cursor-grab active:cursor-grabbing p-1"
       >
-        <GripVertical className="h-5 w-5 text-muted-foreground" />
+        <GripVertical className="h-4 w-4 text-muted-foreground" />
       </div>
 
-      <div className="flex items-center gap-3 flex-1 min-w-0">
+      <div className="flex items-center gap-2.5 flex-1 min-w-0">
         <div className="flex-shrink-0">
-          <IconComponent className="h-5 w-5" />
+          <IconComponent className="h-4 w-4" />
         </div>
         <div className="flex-1 min-w-0">
-          <h4 className="font-medium truncate">{link.title}</h4>
-          <p className="text-sm text-muted-foreground truncate">{link.url}</p>
+          <h4 className="font-medium text-sm truncate">{link.title}</h4>
+          <p className="text-xs text-muted-foreground truncate">{link.url}</p>
         </div>
-        <div className="flex-shrink-0 text-sm text-muted-foreground">
+        <div className="flex-shrink-0 text-xs text-muted-foreground">
           {link.clickCount} clicks
         </div>
       </div>
 
-      <div className="flex items-center gap-2 flex-shrink-0">
+      <div className="flex items-center gap-1 flex-shrink-0">
         <Button
           variant="ghost"
           size="icon"
+          className="h-7 w-7"
           onClick={onEdit}
           title="Edit link"
         >
-          <Pencil className="h-4 w-4" />
+          <Pencil className="h-3.5 w-3.5" />
         </Button>
         <Button
           variant="ghost"
           size="icon"
+          className="h-7 w-7"
           onClick={onDelete}
           title="Delete link"
         >
-          <Trash2 className="h-4 w-4 text-destructive" />
+          <Trash2 className="h-3.5 w-3.5 text-destructive" />
         </Button>
       </div>
     </Card>
