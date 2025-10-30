@@ -56,26 +56,26 @@ export function LivePreview({ user, links }: LivePreviewProps) {
           >
             <div className="min-h-full flex items-center justify-center p-6">
               <div
-                className="w-full max-w-md rounded-2xl p-8 shadow-xl"
+                className="w-full max-w-md rounded-2xl p-6 shadow-xl"
                 style={{
                   backgroundColor: theme.cardBackground,
                   color: theme.textColor,
                 }}
               >
                 {/* Profile Section */}
-                <div className="text-center mb-6">
+                <div className="text-center mb-5">
                   <img
                     src={user.profileImage}
                     alt={user.name}
-                    className="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4"
+                    className="w-20 h-20 rounded-full mx-auto mb-3 object-cover border-4"
                     style={{ borderColor: theme.accentColor }}
                   />
-                  <h1 className="text-2xl font-bold mb-2">{user.name}</h1>
-                  <p className="text-sm opacity-80">{user.bio}</p>
+                  <h1 className="text-xl font-bold mb-1.5">{user.name}</h1>
+                  <p className="text-xs opacity-80">{user.bio}</p>
                 </div>
 
                 {/* Links */}
-                <div className="space-y-3">
+                <div className="space-y-2">
                   {links.length === 0 ? (
                     <p className="text-center text-sm opacity-60 py-8">
                       No links yet
@@ -86,18 +86,18 @@ export function LivePreview({ user, links }: LivePreviewProps) {
                       return (
                         <div
                           key={link.id}
-                          className="rounded-lg p-4 transition-all cursor-pointer hover:scale-105"
+                          className="rounded-lg p-3 transition-all cursor-pointer hover:scale-105"
                           style={{
                             backgroundColor: theme.linkBackground,
                             color: theme.linkTextColor,
                           }}
                         >
-                          <div className="flex items-center gap-3">
-                            <IconComponent className="h-5 w-5 flex-shrink-0" />
-                            <span className="font-medium flex-1 truncate">
+                          <div className="flex items-center gap-2.5">
+                            <IconComponent className="h-4 w-4 flex-shrink-0" />
+                            <span className="font-medium text-sm flex-1 truncate">
                               {link.title}
                             </span>
-                            <ExternalLink className="h-4 w-4 flex-shrink-0 opacity-60" />
+                            <ExternalLink className="h-3.5 w-3.5 flex-shrink-0 opacity-60" />
                           </div>
                         </div>
                       );
