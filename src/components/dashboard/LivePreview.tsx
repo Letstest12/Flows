@@ -75,7 +75,7 @@ export function LivePreview({ user, links }: LivePreviewProps) {
                 </div>
 
                 {/* Links */}
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   {links.length === 0 ? (
                     <p className="text-center text-sm opacity-60 py-8">
                       No links yet
@@ -83,6 +83,41 @@ export function LivePreview({ user, links }: LivePreviewProps) {
                   ) : (
                     links.map((link) => {
                       const IconComponent = getLinkIcon(link.icon);
+                      const layout = link.layout || 'classic';
+
+                      if (layout === 'featured') {
+                        return (
+                          <div
+                            key={link.id}
+                            className="rounded-xl overflow-hidden transition-all cursor-pointer hover:scale-[1.02]"
+                            style={{
+                              backgroundColor: theme.linkBackground,
+                              color: theme.linkTextColor,
+                            }}
+                          >
+                            {link.thumbnail && (
+                              <div className="aspect-video w-full overflow-hidden">
+                                <img
+                                  src={link.thumbnail}
+                                  alt={link.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+                            )}
+                            <div className="p-4">
+                              <div className="flex items-center gap-2.5">
+                                <IconComponent className="h-4 w-4 flex-shrink-0" />
+                                <span className="font-medium text-sm flex-1 truncate">
+                                  {link.title}
+                                </span>
+                                <ExternalLink className="h-3.5 w-3.5 flex-shrink-0 opacity-60" />
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      // Classic layout
                       return (
                         <div
                           key={link.id}
