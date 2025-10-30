@@ -19,6 +19,8 @@ export interface Link {
   icon: string;
   orderIndex: number;
   clickCount: number;
+  layout?: 'classic' | 'featured';
+  thumbnail?: string;
   createdAt: string;
   updatedAt: string;
 }
