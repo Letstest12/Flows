@@ -4,7 +4,7 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { GripVertical, Pencil, Trash2, ExternalLink, Star } from 'lucide-react';
+import { GripVertical, Pencil, Trash2 } from 'lucide-react';
 import { Link } from '@/lib/types';
 import { getLinkIcon } from '@/lib/linkIcons';
 import { Badge } from '@/components/ui/badge';
@@ -38,48 +38,19 @@ export function SortableItem({ link, onEdit, onDelete }: SortableItemProps) {
     <Card
       ref={setNodeRef}
       style={style}
-      className="p-2.5 flex items-center gap-2 hover:shadow-md transition-shadow"
+      className="group relative p-4 hover:shadow-md transition-all"
     >
+      {/* Drag Handle - Top Center */}
       <div
         {...attributes}
         {...listeners}
-        className="cursor-grab active:cursor-grabbing p-1"
+        className="absolute top-2 left-1/2 -translate-x-1/2 cursor-grab active:cursor-grabbing"
       >
         <GripVertical className="h-4 w-4 text-muted-foreground" />
       </div>
 
-      <div className="flex items-center gap-2.5 flex-1 min-w-0">
-        {link.thumbnail && layout === 'featured' ? (
-          <div className="flex-shrink-0 w-10 h-10 rounded overflow-hidden">
-            <img
-              src={link.thumbnail}
-              alt={link.title}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        ) : (
-          <div className="flex-shrink-0">
-            <IconComponent className="h-4 w-4" />
-          </div>
-        )}
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2">
-            <h4 className="font-medium text-sm truncate">{link.title}</h4>
-            {layout === 'featured' && (
-              <Badge variant="secondary" className="text-xs px-1.5 py-0">
-                <Star className="h-3 w-3 mr-0.5" />
-                Featured
-              </Badge>
-            )}
-          </div>
-          <p className="text-xs text-muted-foreground truncate">{link.url}</p>
-        </div>
-        <div className="flex-shrink-0 text-xs text-muted-foreground">
-          {link.clickCount} clicks
-        </div>
-      </div>
-
-      <div className="flex items-center gap-1 flex-shrink-0">
+      {/* Edit & Delete Buttons - Show on Hover in Right Corner */}
+      <div className="absolute top-2 right-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <Button
           variant="ghost"
           size="icon"
@@ -92,12 +63,48 @@ export function SortableItem({ link, onEdit, onDelete }: SortableItemProps) {
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7"
+          className="h-7 w-7 hover:bg-destructive/10"
           onClick={onDelete}
           title="Delete link"
         >
           <Trash2 className="h-3.5 w-3.5 text-destructive" />
         </Button>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex items-center gap-3">
+        {/* Icon/Thumbnail */}
+        {link.thumbnail && layout === 'featured' ? (
+          <div className="flex-shrink-0 w-12 h-12 rounded-lg overflow-hidden">
+            <img
+              src={link.thumbnail}
+              alt={link.title}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        ) : (
+          <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-muted flex items-center justify-center">
+            <IconComponent className="h-5 w-5" />
+          </div>
+        )}
+
+        {/* Title & URL */}
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2">
+            <h4 className="font-semibold text-base truncate">{link.title}</h4>
+            {layout === 'featured' && (
+              <Badge variant="secondary" className="text-xs px-1.5 py-0">
+                Featured
+              </Badge>
+            )}
+          </div>
+          <p className="text-sm text-muted-foreground truncate">{link.url}</p>
+        </div>
+
+        {/* Click Count */}
+        <div className="flex-shrink-0 text-sm text-muted-foreground font-medium">
+          {link.clickCount} clicks
+        </div>
       </div>
     </Card>
   );
