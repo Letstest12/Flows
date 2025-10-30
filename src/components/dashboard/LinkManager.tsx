@@ -114,14 +114,14 @@ export function LinkManager({ userId, links, onLinksUpdate }: LinkManagerProps) 
         </div>
         <Button onClick={() => setIsAddDialogOpen(true)}>
           <Plus className="h-4 w-4 mr-2" />
-          Add Link
+          Create New
         </Button>
       </div>
 
       {links.length === 0 ? (
         <Alert>
           <AlertDescription>
-            You haven't added any links yet. Click "Add Link" to get started!
+            You haven't added any links yet. Click "Create New" to get started!
           </AlertDescription>
         </Alert>
       ) : (
