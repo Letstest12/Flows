@@ -1,0 +1,114 @@
+"use client"
+
+import { User, Link } from '@/lib/types';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { ExternalLink, Eye } from 'lucide-react';
+import { getThemeById } from '@/lib/themes';
+import { getLinkIcon } from '@/lib/linkIcons';
+import { useRouter } from 'next/navigation';
+
+interface LivePreviewProps {
+  user: User;
+  links: Link[];
+}
+
+export function LivePreview({ user, links }: LivePreviewProps) {
+  const router = useRouter();
+  const theme = getThemeById(user.theme);
+
+  const previewStyle = {
+    background: user.backgroundImage
+      ? `url(${user.backgroundImage})`
+      : theme.background,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+  };
+
+  const handleViewPublic = () => {
+    router.push(`/${user.username}`);
+  };
+
+  return (
+    <Card className="overflow-hidden">
+      <div className="p-4 border-b bg-muted/50">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Eye className="h-4 w-4" />
+            <h3 className="font-semibold">Live Preview</h3>
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleViewPublic}
+          >
+            <ExternalLink className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+
+      <div className="relative">
+        {/* Phone mockup frame */}
+        <div className="aspect-[9/16] max-h-[600px] mx-auto">
+          <div
+            className="w-full h-full overflow-y-auto"
+            style={previewStyle}
+          >
+            <div className="min-h-full flex items-center justify-center p-6">
+              <div
+                className="w-full max-w-md rounded-2xl p-8 shadow-xl"
+                style={{
+                  backgroundColor: theme.cardBackground,
+                  color: theme.textColor,
+                }}
+              >
+                {/* Profile Section */}
+                <div className="text-center mb-6">
+                  <img
+                    src={user.profileImage}
+                    alt={user.name}
+                    className="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4"
+                    style={{ borderColor: theme.accentColor }}
+                  />
+                  <h1 className="text-2xl font-bold mb-2">{user.name}</h1>
+                  <p className="text-sm opacity-80">{user.bio}</p>
+                </div>
+
+                {/* Links */}
+                <div className="space-y-3">
+                  {links.length === 0 ? (
+                    <p className="text-center text-sm opacity-60 py-8">
+                      No links yet
+                    </p>
+                  ) : (
+                    links.map((link) => {
+                      const IconComponent = getLinkIcon(link.icon);
+                      return (
+                        <div
+                          key={link.id}
+                          className="rounded-lg p-4 transition-all cursor-pointer hover:scale-105"
+                          style={{
+                            backgroundColor: theme.linkBackground,
+                            color: theme.linkTextColor,
+                          }}
+                        >
+                          <div className="flex items-center gap-3">
+                            <IconComponent className="h-5 w-5 flex-shrink-0" />
+                            <span className="font-medium flex-1 truncate">
+                              {link.title}
+                            </span>
+                            <ExternalLink className="h-4 w-4 flex-shrink-0 opacity-60" />
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Card>
+  );
+}
