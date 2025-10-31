@@ -1,3 +1,5 @@
+import { Handle, Position } from 'reactflow';
+
 export function TwilioSmsNode({ data }: any) {
   return (
     <div className="shadow-lg rounded-lg overflow-hidden border-2 border-indigo-400 min-w-[280px]">
@@ -17,6 +19,8 @@ export function TwilioSmsNode({ data }: any) {
           </div>
         </div>
       </div>
+      <Handle type="target" position={Position.Top} className="w-3 h-3 !bg-indigo-500" />
+      <Handle type="source" position={Position.Bottom} className="w-3 h-3 !bg-indigo-500" />
     </div>
   );
 }

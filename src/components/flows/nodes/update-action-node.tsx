@@ -1,3 +1,5 @@
+import { Handle, Position } from 'reactflow';
+
 export function UpdateActionNode({ data }: any) {
   return (
     <div className="shadow-lg rounded-lg overflow-hidden border-2 border-purple-400 min-w-[280px]">
@@ -17,6 +19,8 @@ export function UpdateActionNode({ data }: any) {
           </div>
         </div>
       </div>
+      <Handle type="target" position={Position.Top} className="w-3 h-3 !bg-purple-500" />
+      <Handle type="source" position={Position.Bottom} className="w-3 h-3 !bg-purple-500" />
     </div>
   );
 }
