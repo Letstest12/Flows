@@ -1,3 +1,5 @@
+import { Handle, Position } from 'reactflow';
+
 export function RandomCohortBranchNode({ data }: any) {
   return (
     <div className="shadow-lg rounded-lg overflow-hidden border-2 border-orange-400 min-w-[280px]">
@@ -16,6 +18,8 @@ export function RandomCohortBranchNode({ data }: any) {
           </div>
         </div>
       </div>
+      <Handle type="target" position={Position.Top} className="w-3 h-3 !bg-orange-500" />
+      <Handle type="source" position={Position.Bottom} className="w-3 h-3 !bg-orange-500" />
     </div>
   );
 }

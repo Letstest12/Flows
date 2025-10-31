@@ -1,3 +1,5 @@
+import { Handle, Position } from 'reactflow';
+
 export function ExitNode({ data }: any) {
   return (
     <div className="shadow-lg rounded-lg overflow-hidden border-2 border-red-400 min-w-[280px]">
@@ -17,6 +19,7 @@ export function ExitNode({ data }: any) {
           </div>
         </div>
       </div>
+      <Handle type="target" position={Position.Top} className="w-3 h-3 !bg-red-500" />
     </div>
   );
 }
