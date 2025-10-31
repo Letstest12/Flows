@@ -1,3 +1,5 @@
+import { Handle, Position } from 'reactflow';
+
 export function MultiSplitBranchNode({ data }: any) {
   return (
     <div className="shadow-lg rounded-lg overflow-hidden border-2 border-lime-400 min-w-[280px]">
@@ -16,6 +18,8 @@ export function MultiSplitBranchNode({ data }: any) {
           </div>
         </div>
       </div>
+      <Handle type="target" position={Position.Top} className="w-3 h-3 !bg-lime-500" />
+      <Handle type="source" position={Position.Bottom} className="w-3 h-3 !bg-lime-500" />
     </div>
   );
 }

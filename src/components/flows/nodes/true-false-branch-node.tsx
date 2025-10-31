@@ -1,3 +1,5 @@
+import { Handle, Position } from 'reactflow';
+
 export function TrueFalseBranchNode({ data }: any) {
   return (
     <div className="shadow-lg rounded-lg overflow-hidden border-2 border-cyan-400 min-w-[280px]">
@@ -17,6 +19,9 @@ export function TrueFalseBranchNode({ data }: any) {
           </div>
         </div>
       </div>
+      <Handle type="target" position={Position.Top} className="w-3 h-3 !bg-cyan-500" />
+      <Handle type="source" position={Position.Bottom} id="true" style={{ left: '30%' }} className="w-3 h-3 !bg-green-500" />
+      <Handle type="source" position={Position.Bottom} id="false" style={{ left: '70%' }} className="w-3 h-3 !bg-red-500" />
     </div>
   );
 }
