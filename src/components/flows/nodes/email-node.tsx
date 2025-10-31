@@ -1,3 +1,5 @@
+import { Handle, Position } from 'reactflow';
+
 export function EmailNode({ data }: any) {
   return (
     <div className="shadow-lg rounded-lg overflow-hidden border-2 border-blue-400 min-w-[280px]">
@@ -17,6 +19,8 @@ export function EmailNode({ data }: any) {
           </div>
         </div>
       </div>
+      <Handle type="target" position={Position.Top} className="w-3 h-3 !bg-blue-500" />
+      <Handle type="source" position={Position.Bottom} className="w-3 h-3 !bg-blue-500" />
     </div>
   );
 }
