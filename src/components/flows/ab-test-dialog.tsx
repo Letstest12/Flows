@@ -198,44 +198,47 @@ export function ABTestDialog({ open, onOpenChange, onEditVariation, onSave }: AB
               </div>
             </div>
 
-            {/* Choose Winner by */}
+            {/* Choose Winner by - RADIO BUTTONS */}
             <div className="space-y-2">
               <Label className="text-sm font-medium">Choose Winner by</Label>
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-2">
-                  <Checkbox
+                  <input
+                    type="radio"
                     id="opened"
+                    name="winner-by"
                     checked={testParams.winnerBy === 'opened'}
-                    onCheckedChange={(checked) => 
-                      checked && setTestParams({ ...testParams, winnerBy: 'opened' })
-                    }
+                    onChange={() => setTestParams({ ...testParams, winnerBy: 'opened' })}
+                    className="h-4 w-4 cursor-pointer"
                   />
                   <Label htmlFor="opened" className="text-sm cursor-pointer">Opened</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Checkbox
+                  <input
+                    type="radio"
                     id="button-clicked"
+                    name="winner-by"
                     checked={testParams.winnerBy === 'button-clicked'}
-                    onCheckedChange={(checked) => 
-                      checked && setTestParams({ ...testParams, winnerBy: 'button-clicked' })
-                    }
+                    onChange={() => setTestParams({ ...testParams, winnerBy: 'button-clicked' })}
+                    className="h-4 w-4 cursor-pointer"
                   />
                   <Label htmlFor="button-clicked" className="text-sm cursor-pointer">Button Clicked</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Checkbox
+                  <input
+                    type="radio"
                     id="manual"
+                    name="winner-by"
                     checked={testParams.winnerBy === 'manual'}
-                    onCheckedChange={(checked) => 
-                      checked && setTestParams({ ...testParams, winnerBy: 'manual' })
-                    }
+                    onChange={() => setTestParams({ ...testParams, winnerBy: 'manual' })}
+                    className="h-4 w-4 cursor-pointer"
                   />
                   <Label htmlFor="manual" className="text-sm cursor-pointer">Manual</Label>
                 </div>
               </div>
             </div>
 
-            {/* Duration */}
+            {/* Duration - NO TOGGLE BUTTONS */}
             <div className="space-y-2">
               <Label className="text-sm font-medium">Duration</Label>
               <div className="flex items-center gap-2">
@@ -252,37 +255,15 @@ export function ABTestDialog({ open, onOpenChange, onEditVariation, onSave }: AB
                     onChange={(e) => setTestParams({ ...testParams, durationUnit: e.target.value })}
                     className="w-full h-10 px-3 pr-10 border rounded-md bg-background appearance-none"
                   >
-                    <option value="hours">Hour</option>
+                    <option value="hours">Hours</option>
                     <option value="days">Days</option>
                   </select>
                   <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
                 </div>
-                <div className="flex border rounded-md overflow-hidden">
-                  <button
-                    className={`px-4 py-2 text-sm font-medium ${
-                      testParams.durationUnit === 'hours' 
-                        ? 'bg-teal-500 text-white' 
-                        : 'bg-background text-muted-foreground'
-                    }`}
-                    onClick={() => setTestParams({ ...testParams, durationUnit: 'hours' })}
-                  >
-                    Hours
-                  </button>
-                  <button
-                    className={`px-4 py-2 text-sm font-medium border-l ${
-                      testParams.durationUnit === 'days' 
-                        ? 'bg-teal-500 text-white' 
-                        : 'bg-background text-muted-foreground'
-                    }`}
-                    onClick={() => setTestParams({ ...testParams, durationUnit: 'days' })}
-                  >
-                    Days
-                  </button>
-                </div>
               </div>
             </div>
 
-            {/* Size of the test Group */}
+            {/* Size of the test Group - NO PERCENTAGE BUTTONS */}
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <Label className="text-sm font-medium">Size of the test Group</Label>
@@ -290,61 +271,58 @@ export function ABTestDialog({ open, onOpenChange, onEditVariation, onSave }: AB
                   i
                 </button>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="relative flex-1">
-                  <select
-                    value={testParams.testGroupSize}
-                    onChange={(e) => setTestParams({ ...testParams, testGroupSize: parseInt(e.target.value) })}
-                    className="w-full h-10 px-3 pr-10 border rounded-md bg-background appearance-none"
-                  >
-                    <option value="10">10%</option>
-                    <option value="20">20%</option>
-                    <option value="30">30%</option>
-                    <option value="40">40%</option>
-                    <option value="50">50%</option>
-                  </select>
-                  <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-                </div>
-                <div className="flex gap-2 bg-muted px-3 py-2 rounded-md text-sm">
-                  <button className="bg-teal-500 text-white px-3 py-1 rounded">10%</button>
-                  <button className="text-muted-foreground px-3 py-1">20%</button>
-                </div>
+              <div className="relative">
+                <select
+                  value={testParams.testGroupSize}
+                  onChange={(e) => setTestParams({ ...testParams, testGroupSize: parseInt(e.target.value) })}
+                  className="w-full h-10 px-3 pr-10 border rounded-md bg-background appearance-none"
+                >
+                  <option value="10">10%</option>
+                  <option value="20">20%</option>
+                  <option value="30">30%</option>
+                  <option value="40">40%</option>
+                  <option value="50">50%</option>
+                </select>
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
               </div>
             </div>
 
-            {/* Fallback Winner */}
+            {/* Fallback Winner - RADIO BUTTONS */}
             <div className="space-y-2">
               <Label className="text-sm font-medium">
                 If the outcome is not up to mark then make the winner
               </Label>
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-2">
-                  <Checkbox
+                  <input
+                    type="radio"
                     id="variant-1"
+                    name="fallback-winner"
                     checked={testParams.fallbackWinner === 'variant-1'}
-                    onCheckedChange={(checked) => 
-                      checked && setTestParams({ ...testParams, fallbackWinner: 'variant-1' })
-                    }
+                    onChange={() => setTestParams({ ...testParams, fallbackWinner: 'variant-1' })}
+                    className="h-4 w-4 cursor-pointer"
                   />
                   <Label htmlFor="variant-1" className="text-sm cursor-pointer">Variant 1</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Checkbox
+                  <input
+                    type="radio"
                     id="variant-2"
+                    name="fallback-winner"
                     checked={testParams.fallbackWinner === 'variant-2'}
-                    onCheckedChange={(checked) => 
-                      checked && setTestParams({ ...testParams, fallbackWinner: 'variant-2' })
-                    }
+                    onChange={() => setTestParams({ ...testParams, fallbackWinner: 'variant-2' })}
+                    className="h-4 w-4 cursor-pointer"
                   />
                   <Label htmlFor="variant-2" className="text-sm cursor-pointer">Variant 2</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Checkbox
+                  <input
+                    type="radio"
                     id="do-later"
+                    name="fallback-winner"
                     checked={testParams.fallbackWinner === 'do-later'}
-                    onCheckedChange={(checked) => 
-                      checked && setTestParams({ ...testParams, fallbackWinner: 'do-later' })
-                    }
+                    onChange={() => setTestParams({ ...testParams, fallbackWinner: 'do-later' })}
+                    className="h-4 w-4 cursor-pointer"
                   />
                   <Label htmlFor="do-later" className="text-sm cursor-pointer">I'll do it later</Label>
                 </div>
